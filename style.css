@@ -1,0 +1,339 @@
+:root {
+    /* Paleta Minimalista - Fondo más Lila */
+    --bg-main: #ebe0f5; /* Lila más evidente y hermoso */
+    --brand-dark: #4a1c6f; /* Morado oscuro del logo */
+    --brand-btn: #a044ff; /* Morado vibrante de los botones */
+    --brand-btn-hover: #8e36eb;
+    --text-dark: #2d1b38;
+    --text-light: #7a6e83;
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    /* Transición suave por si cambias temas en el futuro */
+    transition: background-color 0.5s ease;
+}
+
+/* Tipografía del Logo */
+.brand-header {
+    font-family: 'Playfair Display', serif;
+    color: var(--brand-dark);
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+    /* Un pequeño brillo al texto del logo */
+    text-shadow: 0 4px 15px rgba(74, 28, 111, 0.15);
+}
+
+/* Paneles blancos minimalistas */
+.home-panel, .card {
+    background-color: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(74, 28, 111, 0.08); /* Sombra un poco más profunda y premium */
+    width: 85%;
+    max-width: 400px;
+    padding: 35px 25px;
+    box-sizing: border-box;
+    text-align: center;
+    margin-bottom: 15px;
+    /* Animación de entrada suave */
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    padding: 30px 20px;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Tipografía de Títulos */
+.panel-title, .card-title, .modal-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--text-dark);
+    font-size: 2.2rem;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+}
+
+.card-title {
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.panel-subtitle, .modal-subtitle {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+.card-top-text {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+/* Corazones */
+.hearts-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0;
+    padding: 0 5px;
+}
+
+.heart-wrapper {
+    position: relative;
+    width: 42px;
+    height: 42px;
+}
+
+.heart-svg {
+    width: 100%;
+    height: 100%;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.heart-svg.empty {
+    fill: transparent;
+    stroke: #e0d8e8;
+    stroke-width: 1.5;
+}
+
+.heart-svg.filled {
+    fill: var(--brand-btn);
+    stroke: var(--brand-btn);
+}
+
+.gift-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+}
+
+/* Barra inferior del cliente */
+.client-bar {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+    background: var(--bg-main);
+    padding: 10px 15px;
+    border-radius: 12px;
+    transition: background-color 0.3s ease;
+}
+
+.client-label {
+    font-weight: 600;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin-right: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.client-name-box {
+    flex-grow: 1;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: var(--brand-dark);
+    text-align: left;
+    font-weight: 700;
+}
+
+/* ======== CONTROLES Y BOTONES PREMIUM ======== */
+.admin-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    align-items: center;
+}
+
+.btn {
+    /* Degradado sutil para un look de gama alta */
+    background: linear-gradient(135deg, var(--brand-btn) 0%, #892cdc 100%);
+    color: var(--white);
+    border: none;
+    padding: 14px 24px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    max-width: 280px;
+    /* Transición elástica (spring) para el movimiento */
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Sombra con brillo (Glow) */
+    box-shadow: 0 4px 15px rgba(160, 68, 255, 0.35);
+    position: relative;
+}
+
+/* Efecto al pasar el dedo/mouse */
+.btn:hover { 
+    transform: translateY(-4px) scale(1.02); 
+    box-shadow: 0 8px 25px rgba(160, 68, 255, 0.45);
+}
+
+/* Efecto al hacer clic (se hunde) */
+.btn:active { 
+    transform: translateY(2px) scale(0.97); 
+    box-shadow: 0 2px 8px rgba(160, 68, 255, 0.2);
+}
+
+.btn:disabled { 
+    opacity: 0.6; 
+    cursor: not-allowed; 
+    transform: none; 
+    box-shadow: none; 
+}
+
+/* Botones secundarios (Outlines) con dinamismo */
+.btn-outline {
+    background: transparent;
+    color: var(--brand-btn);
+    border: 2px solid var(--brand-btn);
+    box-shadow: none;
+}
+
+.btn-outline:hover { 
+    background: rgba(160, 68, 255, 0.08); 
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(160, 68, 255, 0.15);
+}
+
+.btn-outline:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+/* Modales */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(235, 224, 245, 0.85); /* Coincide con el fondo lila */
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Animación de opacidad al abrir */
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+    background: var(--white);
+    padding: 30px 25px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(74, 28, 111, 0.15);
+    text-align: center;
+    width: 85%;
+    max-width: 320px;
+    /* El modal salta ligeramente hacia arriba al abrir */
+    animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-content input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 15px 0 20px 0;
+    border: 2px solid #eae5f0;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #faf9fc;
+    color: var(--text-dark);
+}
+
+.modal-content input:focus { 
+    border-color: var(--brand-btn); 
+    background-color: var(--white);
+    box-shadow: 0 0 0 4px rgba(160, 68, 255, 0.15); /* Anillo de foco premium */
+}
+
+#loader { 
+    text-align: center; 
+    color: var(--brand-btn); 
+    margin: 20px; 
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: none; 
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* ======== Redes Sociales ======== */
+.social-footer {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    justify-content: center;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--white);
+    box-shadow: 0 4px 12px rgba(74, 28, 111, 0.1);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.social-link:hover { 
+    transform: translateY(-4px) scale(1.1); 
+    box-shadow: 0 8px 20px rgba(74, 28, 111, 0.15);
+}
+
+.social-link:active {
+    transform: translateY(1px) scale(0.95);
+}
+
+.social-link svg { width: 22px; height: 22px; transition: fill 0.3s ease; }
+.social-link.instagram svg { fill: #E1306C; }
+.social-link.whatsapp svg { fill: #25D366; }

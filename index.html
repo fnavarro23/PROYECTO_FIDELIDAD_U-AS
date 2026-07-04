@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nails Byandre | Tarjeta de Fidelidad</title>
+    
+    <!-- Meta tags PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#f7f5fa">
+    
+    <!-- Fuentes: Playfair para el logo, Dancing Script para los detalles cursivos -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Logo adaptado a la tipografía de la imagen -->
+    <div class="brand-header">Nails<br>Byandre</div>
+
+    <div id="loader">Cargando...</div>
+
+    <!-- PANTALLA DE INICIO -->
+    <div class="home-panel" id="home-panel" style="display: none;">
+        <h2 class="panel-title">Panel Principal</h2>
+        <p class="panel-subtitle">¿Qué deseas hacer hoy?</p>
+        <div class="admin-controls">
+            <button class="btn" onclick="openModal('search')">🔍 Buscar Clienta</button>
+            <button class="btn btn-outline" onclick="openModal('register')">➕ Nueva Clienta</button>
+        </div>
+    </div>
+
+    <!-- LA TARJETA DEL CLIENTE -->
+    <div class="card" id="card-ui" style="display: none;">
+        <div class="card-header">
+            <div class="card-top-text">Tarjeta de Fidelidad</div>
+            <h1 class="card-title">¡Cliente especial<br>siempre gana!</h1>
+        </div>
+
+        <div class="hearts-row" id="hearts-container">
+            <!-- Corazones generados por JS -->
+        </div>
+
+        <div class="client-bar">
+            <div class="client-label">Cliente</div>
+            <div class="client-name-box" id="ui-client-name"></div>
+        </div>
+    </div>
+
+    <!-- Controles de la Tarjeta -->
+    <div class="admin-controls" id="card-controls" style="display: none; margin-top: 20px;">
+        <button class="btn" onclick="openModal('admin')">🔒 Sellar / Canjear</button>
+        <button class="btn btn-outline" onclick="goToHome()" style="font-size: 0.9rem; padding: 10px; max-width: 200px;">Volver al Menú</button>
+    </div>
+
+    <!-- Redes Sociales (Instagram y WhatsApp) estilo minimalista -->
+    <div class="social-footer">
+        <a href="https://www.instagram.com/nailsbyandre_ve/?hl=es" target="_blank" class="social-link instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=584141445940&text=Hola!%20me%20llamo%20%E2%80%A6%20y%20estoy%20interesada%20en%20el%20servicio%20de%20%E2%80%A6%20%E2%9C%A8" target="_blank" class="social-link whatsapp">
+            <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.161.453-.834.815-1.129.815-.295 0-.741-.024-2.115-.591-1.666-.69-2.736-2.39-2.818-2.5-.082-.11-.672-.898-.672-1.713 0-.815.424-1.218.572-1.381.148-.163.321-.204.428-.204.107 0 .214.004.305.008.118.005.275-.038.423.318.156.376.536 1.306.585 1.405.049.099.082.215.016.347-.066.132-.099.215-.198.33-.099.116-.206.251-.296.347-.099.115-.204.243-.099.426.105.183.473.782 1.013 1.266.697.625 1.285.817 1.468.915.183.099.291.082.399-.033.107-.116.464-.541.591-.727.127-.186.254-.155.421-.091.166.064 1.055.498 1.237.589.181.091.303.136.348.211.045.075.045.437-.116.89z"/></svg>
+        </a>
+    </div>
+
+    <!-- ================= MODALES ================= -->
+    <div class="modal" id="modal-search">
+        <div class="modal-content">
+            <h3 class="modal-title">Buscar Clienta</h3>
+            <p class="modal-subtitle">Ingresa el número de teléfono</p>
+            <input type="tel" id="search-id" placeholder="Ej: 04141234567">
+            <button class="btn" style="width:100%; margin-bottom:12px;" onclick="searchClient()">Buscar Tarjeta</button>
+            <button class="btn btn-outline" style="width:100%; border:none;" onclick="closeModals()">Cancelar</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-admin">
+        <div class="modal-content">
+            <h3 class="modal-title">Validar Acción</h3>
+            <p class="modal-subtitle">Solo personal autorizado</p>
+            <input type="password" id="pin-admin" placeholder="PIN Secreto">
+            <button class="btn" style="width:100%; margin-bottom:12px;" onclick="doAction('add')">💅 Agregar Sello</button>
+            <button class="btn btn-outline" style="width:100%; margin-bottom:12px;" onclick="doAction('reset')">🏷️ Canjear 50% de Descuento</button>
+            <button class="btn btn-outline" style="width:100%; border:none;" onclick="closeModals()">Cancelar</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-register">
+        <div class="modal-content">
+            <h3 class="modal-title">Registrar Clienta</h3>
+            <input type="tel" id="reg-id" placeholder="Teléfono (Ej: 04141234567)">
+            <input type="text" id="reg-name" placeholder="Nombre (Ej: María)">
+            <input type="password" id="pin-register" placeholder="PIN Secreto">
+            <button class="btn" style="width:100%; margin-bottom:12px;" onclick="doAction('register')">Crear y dar 1er Sello</button>
+            <button class="btn btn-outline" style="width:100%; border:none;" onclick="closeModals()">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
